@@ -67,9 +67,19 @@ body.on .nm span{animation:rise 1.2s cubic-bezier(.2,.7,.2,1) forwards;animation
 .amp{position:relative;font-size:30px;color:var(--gl)}
 .hd{margin-top:34px;font-size:28px}
 /* scratch */
-.scr{position:relative;margin:26px auto 0;width:min(100%,330px);aspect-ratio:1/.8;border:1px solid var(--gold);outline:1px solid rgba(185,138,62,.5);outline-offset:6px;background:var(--ivory)}
+.scr{position:relative;margin:26px auto 0;width:min(100%,330px);aspect-ratio:1/.96;border:1px solid var(--gold);outline:1px solid rgba(185,138,62,.5);outline-offset:6px;background:var(--ivory)}
 .scr .m{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .scr canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;transition:opacity 1.2s}.scr canvas.done{opacity:0;pointer-events:none}
+/* two celebration dates inside the scratch card */
+.scr .m{padding:16px 10px}
+.scr .date-item{width:100%;text-align:center}
+.scr .date-label{font:600 11px Cinzel,serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gt);margin:0 auto 2px}
+.scr .date-value{font:400 clamp(30px,9vw,39px)/1.05 "Great Vibes",cursive;color:var(--gt);margin:0 auto}
+.scr .date-detail{font:500 12px Cinzel,serif;letter-spacing:.12em;color:var(--em);margin:3px auto 0}
+.scr .date-divider{width:58%;height:1px;margin:10px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+/* responsive two-line names in the closing section */
+.closing-names{font-size:clamp(38px,10vw,56px);line-height:1.12;max-width:100%;margin:18px auto 0;overflow-wrap:normal}
+.closing-names span{display:block;white-space:normal}
 /* countdown */
 .cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:28px}
 .cd div{border:1px solid var(--gl);border-radius:999px 999px 8px 8px;padding:18px 0 10px;background:rgba(0,0,0,.2)}
@@ -123,7 +133,8 @@ input[type=text],select,textarea{width:100%;margin-top:6px;background:rgba(255,2
 /* ====== EDIT EVERYTHING HERE ====== */
 const CONFIG={
  bride:"Dr Uzma", groom:"Er Iliyas", families:"Together with their families",
-//  date:"2026-12-29T13:00:00",
+ nikahDate:"2026-12-27T12:35:00",
+ date:"2026-12-29T13:00:00", // Reception date
  message:"With the blessings of our elders and hearts full of gratitude, we invite you to witness the beginning of our forever. Your presence will make our celebration complete.",
  story:[{t:"We met",d:"A chance hello that felt like destiny.",src:""},{t:"We knew",d:"The moment ordinary days turned golden.",src:""},{t:"We promised",d:"A yes, a ring, and a lifetime ahead.",src:""}],
  events:[
@@ -156,16 +167,28 @@ const img=(s,i,t,a)=>s?`<img loading="lazy" src="${s}" alt="${a||''}">`:ph(i,t);
 $('#app').innerHTML=`
 <section class="sec hero wc"><div class="arch"><div class="mand">${mandala()}</div>${lantern(30,12,0)}${lantern(80,46,1.2)}${lantern(50,78,.6)}
  <p class="cz" style="color:#fff6d6;text-shadow:0 1px 8px #031a16,0 0 3px #031a16;position:relative;margin-bottom:6px">${C.families}</p><span class="nm sc" aria-label="${C.bride}">${spl(C.bride)}</span><span class="amp sc">&amp;</span><span class="nm sc" aria-label="${C.groom}">${spl(C.groom)}</span></div>
- <p class="hd sc foil rv">${fD(D)}</p><p class="cz rv" style="margin-top:6px">${fT(D)} onwards</p></section>
+ </section>
 <section class="sec wc"><p class="cz rv">With open hearts</p><h2 class="sc foil rv">You are invited</h2>${dv}<p class="rv" style="font-size:21px">${C.message}</p></section>
 <section class="sec" style="background:var(--paper)"><p class="cz rv">Save the date</p><h2 class="sc foil rv">Scratch to reveal</h2><p class="rv">Run your finger over the gold.</p>
- <div class="scr rv"><div class="m"><p class="cz" style="margin:0">Our forever begins</p><div class="sc foil" style="font-size:48px">${D.toLocaleDateString('en-GB',{day:'numeric',month:'long'})}</div><div style="font:500 20px Cinzel,serif;letter-spacing:.3em;color:var(--em)">${D.getFullYear()}</div><p class="cz" style="margin:6px 0 0">${fT(D)}</p></div><canvas id="cv"></canvas></div></section>
+ <div class="scr rv"><div class="m">
+  <div class="date-item">
+   <p class="date-label">Nikah Ceremony</p>
+   <p class="date-value">${new Date(C.nikahDate).toLocaleDateString('en-GB',{day:'numeric',month:'long'})}</p>
+   <p class="date-detail">${new Date(C.nikahDate).toLocaleDateString('en-GB',{weekday:'long',year:'numeric'})} · ${fT(new Date(C.nikahDate))}</p>
+  </div>
+  <div class="date-divider"></div>
+  <div class="date-item">
+   <p class="date-label">Reception</p>
+   <p class="date-value">${D.toLocaleDateString('en-GB',{day:'numeric',month:'long'})}</p>
+   <p class="date-detail">${D.toLocaleDateString('en-GB',{weekday:'long',year:'numeric'})} · ${fT(D)}</p>
+  </div>
+ </div><canvas id="cv"></canvas></div></section>
 <section class="sec em"><p class="cz rv" style="color:var(--gl)">Until we say forever</p><h2 class="sc foil lite rv">The countdown</h2>
  <div class="cd rv" id="cd"><div><b>00</b><small>Days</small></div><div><b>00</b><small>Hours</small></div><div><b>00</b><small>Mins</small></div><div><b>00</b><small>Secs</small></div></div></section>
 <section class="sec venue-sec" style="background:var(--paper)"><p class="cz rv">The venue</p><h2 class="sc foil rv">Where we gather</h2>
  <div class="vp rv">${img(C.venue.photo,3,'v',C.venue.name)}</div><p class="venue-name rv">${C.venue.name}</p><p class="venue-address rv">${C.venue.address}</p>
  <div class="rv" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" target="_blank" rel="noopener" href="${C.venue.mapsUrl}">${ic('pin')} Get Directions</a><button class="btn" id="share">${ic('share')} Share</button></div></section>
-<section class="sec em" style="padding-bottom:120px"><div class="mand" style="width:140%;margin:-30% -20% -60%;opacity:.4;color:var(--gl)">${mandala()}</div><h2 class="sc foil lite rv">${C.closing}</h2><p class="rv">Thank you for celebrating this special occasion with us.</p><p class="sc rv" style="font-size:56px;color:#f6e3a1">${C.bride} &amp; ${C.groom}</p></section>`;
+<section class="sec em" style="padding-bottom:120px"><div class="mand" style="width:140%;margin:-30% -20% -60%;opacity:.4;color:var(--gl)">${mandala()}</div><h2 class="sc foil lite rv">${C.closing}</h2><p class="rv">Thank you for celebrating this special occasion with us.</p><p class="sc rv closing-names" style="color:#f6e3a1"><span>${C.bride}</span><span>&amp; ${C.groom}</span></p></section>`;
 
 $('#cvn').innerHTML=`<span style="display:block">${C.bride}</span><span style="display:block;font-size:.5em">&amp;</span><span style="display:block">${C.groom}</span>`;
 $('#inn').innerHTML=`<div class="mand">${mandala()}</div><div class="sc">Welcome</div>`;
